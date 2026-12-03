@@ -1,0 +1,204 @@
+<UserControl
+    x:Class="STranslate.Plugin.Translate.DoubaoWeb.View.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ikw="http://schemas.inkore.net/lib/ui/wpf"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:plugin="clr-namespace:STranslate.Plugin;assembly=STranslate.Plugin"
+    xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+    xmlns:vm="clr-namespace:STranslate.Plugin.Translate.DoubaoWeb.ViewModel"
+    d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <ikw:SimpleStackPanel Spacing="12">
+        <!--  1. 豆包 Cookie（支持无痕 WebView2 扫码登录自动获取 + 手动粘贴兜底）  -->
+        <ui:SettingsCard Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Cookie_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Cookie}">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.Key_24_Regular}" />
+            </ui:SettingsCard.HeaderIcon>
+            <ikw:SimpleStackPanel Orientation="Vertical" Spacing="8">
+                <PasswordBox
+                    Width="300"
+                    HorizontalAlignment="Right"
+                    plugin:PasswordBoxAssistant.Attach="True"
+                    plugin:PasswordBoxAssistant.Password="{Binding Cookie, Mode=TwoWay}"
+                    ui:ControlHelper.PlaceholderText="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Cookie_Placeholder}" />
+
+                <ikw:SimpleStackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+                    <Button
+                        Command="{Binding LoginCommand}"
+                        Style="{DynamicResource AccentButtonStyle}"
+                        ToolTip="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Login_ToolTip}">
+                        <ui:IconAndText Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Login}" Icon="{x:Static ui:FluentSystemIcons.Person_24_Regular}" />
+                    </Button>
+
+                    <Button Command="{Binding OpenWebsiteCommand}" ToolTip="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite_ToolTip}">
+                        <ui:IconAndText Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite}" Icon="{x:Static ui:FluentSystemIcons.Open_24_Regular}" />
+                    </Button>
+                </ikw:SimpleStackPanel>
+
+                <!--  登录提取结果提示（成功绿色 / 失败红色，数秒后自动隐藏）  -->
+                <Border MaxWidth="300" HorizontalAlignment="Right">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4" />
+                            <Setter Property="Padding" Value="8,4" />
+                            <Setter Property="Background" Value="{DynamicResource {x:Static ui:ThemeKeys.SystemFillColorAttentionBackgroundBrushKey}}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding LoginStatus}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource STControlFontSize12}"
+                        Text="{Binding LoginStatus}"
+                        TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsLoginError}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+            </ikw:SimpleStackPanel>
+        </ui:SettingsCard>
+
+        <!--  2. 翻译引擎选择（豆包 / 火山 / 微软）  -->
+        <ui:SettingsCard Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Engine_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Engine}">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.Translate_24_Regular}" />
+            </ui:SettingsCard.HeaderIcon>
+            <ComboBox
+                MinWidth="220"
+                SelectedValue="{Binding Engine, Mode=TwoWay}"
+                SelectedValuePath="Tag">
+                <ComboBoxItem Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Engine_Doubao}" Tag="1" />
+                <ComboBoxItem Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Engine_Volcengine}" Tag="0" />
+                <ComboBoxItem Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Engine_Microsoft}" Tag="3" />
+            </ComboBox>
+        </ui:SettingsCard>
+
+        <!--  3. 高级选项（默认折叠：多行分段方式 / 同语种保留原文）  -->
+        <ui:SettingsExpander Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Advanced_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Advanced}">
+            <ui:SettingsExpander.HeaderIcon>
+                <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.Options_24_Regular}" />
+            </ui:SettingsExpander.HeaderIcon>
+            <ui:SettingsExpander.Items>
+                <!--  多行分段方式  -->
+                <ui:SettingsCard Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_SplitMode}">
+                    <ui:SettingsCard.HeaderIcon>
+                        <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.TextParagraph_24_Regular}" />
+                    </ui:SettingsCard.HeaderIcon>
+                    <ComboBox
+                        MinWidth="200"
+                        SelectedValue="{Binding SplitMode, Mode=TwoWay}"
+                        SelectedValuePath="Tag">
+                        <ComboBoxItem Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_SplitMode_BlankLine}" Tag="blank_line" />
+                        <ComboBoxItem Content="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Line}" Tag="line" />
+                    </ComboBox>
+                </ui:SettingsCard>
+
+                <!--  同语种保留原文  -->
+                <ui:SettingsCard Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal}">
+                    <ui:SettingsCard.HeaderIcon>
+                        <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.ShieldCheckmark_24_Regular}" />
+                    </ui:SettingsCard.HeaderIcon>
+                    <ui:ToggleSwitch
+                        IsOn="{Binding KeepOriginalOnSameLanguage}"
+                        OffContent="{DynamicResource Off}"
+                        OnContent="{DynamicResource On}" />
+                </ui:SettingsCard>
+            </ui:SettingsExpander.Items>
+        </ui:SettingsExpander>
+
+        <!--  4. 连接校验（成功绿色 / 失败红色，失败时附带错误详情）  -->
+        <ui:SettingsCard Description="{DynamicResource PluginTranslateValidateDescription}" Header="{DynamicResource PluginTranslateValidate}">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.CheckmarkCircle_24_Regular}" />
+            </ui:SettingsCard.HeaderIcon>
+
+            <ikw:SimpleStackPanel Orientation="Vertical" Spacing="6">
+                <ikw:SimpleStackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="12">
+                    <Button Command="{Binding ValidateCommand}" Style="{StaticResource AccentButtonStyle}">
+                        <ui:IconAndText Content="{DynamicResource PluginTranslateValidate}" Icon="{x:Static ui:FluentSystemIcons.Play_24_Regular}" />
+                    </Button>
+
+                    <Border ToolTip="{Binding ValidateDetailFull}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4" />
+                                <Setter Property="Padding" Value="8,4" />
+                                <Setter Property="Background" Value="{DynamicResource {x:Static ui:ThemeKeys.SystemFillColorAttentionBackgroundBrushKey}}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ValidateResult}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="{DynamicResource STControlFontSize12}"
+                            Text="{Binding ValidateResult}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsValidateError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                </ikw:SimpleStackPanel>
+
+                <!--  校验失败时的友好原因说明  -->
+                <TextBlock
+                    MaxWidth="340"
+                    HorizontalAlignment="Right"
+                    FontSize="{DynamicResource STControlFontSize12}"
+                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                    Text="{Binding ValidateDetail}"
+                    TextWrapping="Wrap"
+                    ToolTip="{Binding ValidateDetailFull}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ValidateDetail}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </ikw:SimpleStackPanel>
+        </ui:SettingsCard>
+
+        <!--  5. 支持链接  -->
+        <ui:SettingsCard Description="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Support_Description}" Header="{DynamicResource STranslate_Plugin_Translate_DoubaoWeb_Support}">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon Icon="{x:Static ui:FluentSystemIcons.PersonSupport_20_Regular}" />
+            </ui:SettingsCard.HeaderIcon>
+            <ui:HyperlinkButton NavigateUri="https://www.doubao.com">
+                <TextBlock
+                    Text="https://www.doubao.com"
+                    TextTrimming="CharacterEllipsis"
+                    ToolTip="https://www.doubao.com" />
+            </ui:HyperlinkButton>
+        </ui:SettingsCard>
+    </ikw:SimpleStackPanel>
+</UserControl>

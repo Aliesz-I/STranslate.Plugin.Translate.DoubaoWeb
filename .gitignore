@@ -1,0 +1,16 @@
+## Ignore Visual Studio / .NET temporary files, build results, and local artifacts
+bin/
+obj/
+.artifacts/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+*.spkg
+TestResults/
+packages/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

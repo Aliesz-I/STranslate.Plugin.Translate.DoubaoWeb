@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie">Doubao Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie_Description" xml:space="preserve">Uses your signed-in www.doubao.com account Cookie to access translation.&#x0a;Click Sign In to capture cookies in an InPrivate window, or paste a Cookie header manually.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie_Placeholder">Paste doubao.com Cookie or click Sign In</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login">Sign In</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login_ToolTip">Open an InPrivate window to sign in to Doubao and capture doubao.com cookies automatically (temporary cache is removed after closing)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login_Success">Doubao Cookie captured. Click Validate below to verify connectivity.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite">Open Web</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite_ToolTip">Open the official Doubao website (https://www.doubao.com) in your default browser</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite_Failed">Unable to launch browser automatically. Please visit https://www.doubao.com manually.</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Title">Sign In to Doubao (InPrivate)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Loading">Starting InPrivate sign-in window...</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Hint">Sign in to your Doubao account below. Cookies will be captured automatically once sign-in completes, or click the confirm button after signing in.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Confirm">Capture Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Cancel">Cancel</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NoRuntime">Edge WebView2 Runtime was not detected. Please paste your Cookie manually instead.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_InitFailed">Failed to launch sign-in window. Make sure Edge WebView2 Runtime is installed, or paste your Cookie manually.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Detected">Doubao sign-in detected, capturing Cookie...</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NoCookieYet">No doubao.com cookies were found yet. Please sign in first and try again.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NotLoggedIn">No Doubao authentication cookie was detected yet. Please finish signing in before capturing.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_ExtractFailed">Failed to extract Cookie. Please try again or paste it manually.</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine">Translation Engine</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Description" xml:space="preserve">Choose one of Doubao's built-in translation engines (Doubao, Volcengine, or Microsoft).&#x0a;20 mainstream target languages stream paragraph-by-paragraph; other languages fall back automatically.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Doubao">Doubao Translate</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Volcengine">Doubao · Volcengine</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Microsoft">Doubao · Microsoft</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Advanced">Advanced Options</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Advanced_Description">Multi-line segmentation mode and same-language protection</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode">Multi-line Splitting</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Description" xml:space="preserve">By blank lines: keeps single line breaks inside paragraphs for articles and PDF excerpts.&#x0a;Line by line: translates each line independently with strict alignment for lists, logs, and subtitles.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_BlankLine">By blank lines (Default)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Line">Line by line</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal">Keep Original When Same Language</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal_Description" xml:space="preserve">Active only when source language is set to Auto.&#x0a;Keeps the original paragraph unchanged if Doubao detects it is already in the target language.</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Support">Support</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Support_Description">Visit the official Doubao website to sign in or learn more</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_CookieRequired">Please sign in to Doubao or enter a valid www.doubao.com Cookie in settings first.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_LoginRequired">Doubao sign-in is missing or has expired. Please sign in again or update your Cookie.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_Busy">Doubao is currently busy or rate-limited. Please try again later.</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_Rejected">Doubao rejected this translation request (code: {0}).</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_RemoteCode">Doubao returned an unexpected error (code: {0}).</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_InvalidResponse">Doubao returned an unreadable response.</sys:String>
+
+</ResourceDictionary>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: STranslate Main Repository
+    url: https://github.com/STranslate/STranslate
+    about: Issues related to STranslate host application itself
+  - name: Doubao Official Website
+    url: https://www.doubao.com
+    about: Official Doubao web service

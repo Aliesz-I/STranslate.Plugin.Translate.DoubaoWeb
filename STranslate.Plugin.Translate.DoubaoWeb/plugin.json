@@ -1,0 +1,10 @@
+{
+  "PluginID": "c4e7a2b91f5d48e6a3c0b9f17e2d5a84",
+  "Name": "Doubao Web",
+  "Description": "Multilingual translation plugin powered by Doubao Web API, supporting Doubao, Volcengine, and Microsoft engines.",
+  "Author": "Aliesz-I",
+  "Version": "1.0.0",
+  "Website": "https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb",
+  "ExecuteFileName": "STranslate.Plugin.Translate.DoubaoWeb.dll",
+  "IconPath": "icon.png"
+}

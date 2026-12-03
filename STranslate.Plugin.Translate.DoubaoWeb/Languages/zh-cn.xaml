@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie">豆包 Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie_Description" xml:space="preserve">使用已登录 www.doubao.com 的账号 Cookie 调用翻译服务&#x0a;点击「登录获取」可在无痕窗口中扫码自动提取，也可手动粘贴整段 Cookie 请求头</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Cookie_Placeholder">粘贴 doubao.com 的 Cookie 或点击右侧登录</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login">登录获取</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login_ToolTip">打开无痕登录窗口登录豆包并自动提取 doubao.com Cookie（关闭后自动清理临时缓存）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Login_Success">已获取豆包 Cookie，建议点击下方「校验」确认连通</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite">打开网页</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite_ToolTip">在系统浏览器中打开豆包官网（https://www.doubao.com）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_OpenWebsite_Failed">无法自动打开浏览器，请手动访问 https://www.doubao.com</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Title">登录豆包获取 Cookie（无痕模式）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Loading">正在启动无痕登录窗口...</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Hint">请在下方无痕窗口中登录豆包账号；检测到登录态后会自动提取 Cookie 并关闭，也可在登录后点击右侧按钮完成</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Confirm">提取 Cookie 并完成</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Cancel">取消</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NoRuntime">未检测到系统 Edge WebView2 运行时，请改用手动粘贴 Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_InitFailed">登录窗口启动失败，请确认已安装 Edge WebView2 运行时，或改用手动粘贴 Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_Detected">已检测到豆包登录态，正在提取 Cookie...</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NoCookieYet">暂未读取到 doubao.com 的 Cookie，请先完成登录后再试</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_NotLoggedIn">暂未检测到豆包登录凭证，请先在页面内完成账号登录再点击提取</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_LoginWindow_ExtractFailed">提取 Cookie 失败，请重试或改用手动粘贴</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine">翻译引擎</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Description" xml:space="preserve">选择豆包内置的翻译子引擎（支持豆包翻译、火山翻译与微软翻译）&#x0a;主流 20 语种采用逐段流式返回，其余小语种自动切换全语种接口</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Doubao">豆包翻译</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Volcengine">豆包 · 火山翻译</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Engine_Microsoft">豆包 · 微软翻译</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Advanced">高级选项</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Advanced_Description">多行文本分段方式与同语种保护等进阶设置</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode">多行分段方式</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Description" xml:space="preserve">按空行分段：保留段落内单换行上下文，适合文章与 PDF 摘录&#x0a;逐行拆分：每行独立翻译并严格对齐，适合列表、日志与字幕</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_BlankLine">按空行分段（默认）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_SplitMode_Line">逐行拆分</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal">同语种保留原文</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_KeepOriginal_Description" xml:space="preserve">仅在源语言设为「自动」时生效&#x0a;当服务端检测到原文与目标语言一致时直接保留原文，避免多余改写</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Support">支持</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Support_Description">访问豆包官方网站登录账号或查看豆包服务</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_CookieRequired">请先在插件设置中登录豆包或填写 www.doubao.com 的 Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_LoginRequired">豆包登录已失效或未登录，请重新登录获取或更新 Cookie</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_Busy">豆包服务繁忙或触发限流，请稍后重试</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_Rejected">豆包拒绝了本次翻译请求（错误码：{0}）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_RemoteCode">豆包返回异常响应（错误码：{0}）</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Translate_DoubaoWeb_Error_InvalidResponse">豆包返回了无法解析的响应内容</sys:String>
+
+</ResourceDictionary>

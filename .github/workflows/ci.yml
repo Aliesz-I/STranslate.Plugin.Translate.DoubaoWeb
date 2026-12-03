@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore STranslate.Plugin.Translate.DoubaoWeb.sln
+
+      - name: Build Release
+        run: dotnet build STranslate.Plugin.Translate.DoubaoWeb.sln -c Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test STranslate.Plugin.Translate.DoubaoWeb.sln -c Release --no-build --verbosity normal
+
+      - name: Validate plugin metadata, i18n keys, and .spkg artifact
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $proj = "STranslate.Plugin.Translate.DoubaoWeb"
+
+          foreach ($file in @("$proj/plugin.json", "$proj/Languages/zh-cn.json", "$proj/Languages/en.json")) {
+            $null = Get-Content $file -Raw -Encoding utf8 | ConvertFrom-Json
+            Write-Host "[OK] JSON valid: $file"
+          }
+
+          $zh = [System.Xml.XmlDocument]::new()
+          $en = [System.Xml.XmlDocument]::new()
+          $zh.Load((Resolve-Path "$proj/Languages/zh-cn.xaml").Path)
+          $en.Load((Resolve-Path "$proj/Languages/en.xaml").Path)
+          $zhKeys = @($zh.DocumentElement.ChildNodes | Where-Object { $_.NodeType -eq 'Element' } | ForEach-Object { $_.GetAttribute('Key', 'http://schemas.microsoft.com/winfx/2006/xaml') } | Sort-Object)
+          $enKeys = @($en.DocumentElement.ChildNodes | Where-Object { $_.NodeType -eq 'Element' } | ForEach-Object { $_.GetAttribute('Key', 'http://schemas.microsoft.com/winfx/2006/xaml') } | Sort-Object)
+          if ($zhKeys.Count -eq 0 -or $enKeys.Count -eq 0) {
+            throw "No language keys parsed from XAML dictionaries."
+          }
+          $diff = Compare-Object -ReferenceObject $zhKeys -DifferenceObject $enKeys
+          if ($diff) {
+            throw "Language key mismatch between zh-cn.xaml and en.xaml: $($diff | Out-String)"
+          }
+          Write-Host "[OK] Language keys aligned ($($zhKeys.Count) keys)"
+
+          $spkg = ".artifacts/plugins/STranslate.Plugin.Translate.DoubaoWeb.spkg"
+          if (-not (Test-Path $spkg)) {
+            throw "Expected .spkg artifact not found at $spkg"
+          }
+          Get-Item $spkg | Select-Object Name, Length
