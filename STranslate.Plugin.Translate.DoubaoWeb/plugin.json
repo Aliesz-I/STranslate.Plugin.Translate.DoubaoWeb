@@ -3,7 +3,7 @@
   "Name": "Doubao Web",
   "Description": "Multilingual translation plugin powered by Doubao Web API, supporting Doubao, Volcengine, and Microsoft engines.",
   "Author": "Aliesz-I",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Website": "https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb",
   "ExecuteFileName": "STranslate.Plugin.Translate.DoubaoWeb.dll",
   "IconPath": "icon.png"

@@ -2,10 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en.1.1.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.0.1] - 2026-12-11
+
+### Fixed
+- Route requests with a manually specified source language (`SourceLang != Auto`) to `/samantha/plugin/translate` so the selected `source_lang` is sent accurately instead of being ignored by the auto-detect-only SSE streaming endpoint.
+- Emit progressive updates between batches when multi-batch translations run through the non-streaming endpoint.
 
 ## [1.0.0] - 2026-12-03
 
@@ -17,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collapsible Advanced Options card for multi-line segmentation mode (`By blank lines` / `Line by line`) and same-language original preservation (active when source language is `Auto`).
 - Automatic `/alice/user/launch` session bootstrap, re-launch recovery on session error codes (`710012000` / `710012001`), transient retry, Cookie redaction, and bilingual UI localization (`zh-cn` and `en`).
 
-[Unreleased]: https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Aliesz-I/STranslate.Plugin.Translate.DoubaoWeb/releases/tag/v1.0.0
