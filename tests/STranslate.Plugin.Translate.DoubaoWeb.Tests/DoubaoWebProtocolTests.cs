@@ -59,6 +59,24 @@ public class DoubaoWebProtocolTests
         Assert.False(DoubaoWebProtocol.TryGetStreamTargetLanguage(LangEnum.Ukrainian, out _));
     }
 
+    [Theory]
+    [InlineData(LangEnum.Auto, LangEnum.ChineseSimplified, true, "zh")]
+    [InlineData(LangEnum.Auto, LangEnum.English, true, "en")]
+    [InlineData(LangEnum.Japanese, LangEnum.ChineseSimplified, false, "")]
+    [InlineData(LangEnum.English, LangEnum.ChineseSimplified, false, "")]
+    [InlineData(LangEnum.Auto, LangEnum.Cantonese, false, "")]
+    [InlineData(LangEnum.Japanese, LangEnum.Ukrainian, false, "")]
+    public void ShouldUseStreamRoute_UsesStreamOnlyForAutoSourceAndSupportedTarget(
+        LangEnum sourceLang,
+        LangEnum targetLang,
+        bool expectedUseStream,
+        string expectedTargetCode)
+    {
+        var actual = DoubaoWebProtocol.ShouldUseStreamRoute(sourceLang, targetLang, out var streamTarget);
+        Assert.Equal(expectedUseStream, actual);
+        Assert.Equal(expectedTargetCode, streamTarget);
+    }
+
     [Fact]
     public void SegmentText_BlankLineMode_PreservesSingleLineBreaksAndSeparators()
     {
