@@ -34,7 +34,7 @@ A multilingual translation plugin for STranslate powered by the [Doubao](https:/
 ## Features
 
 - **3 Built-in Engines**: Switch between `Doubao Translate`, `Doubao · Volcengine`, and `Doubao · Microsoft`
-- **Hybrid Routing**: 20 mainstream target languages stream paragraph-by-paragraph via SSE with automatic missing-segment backfill; the remaining 13 STranslate languages automatically fall back to the full-language endpoint covering all 33 `LangEnum` languages
+- **Hybrid Routing**: When source language is `Auto` and target is one of the 20 mainstream languages, translations stream paragraph-by-paragraph via SSE with automatic missing-segment backfill; manually specified source languages or the remaining 13 STranslate languages automatically route to the full-language endpoint so `source_lang` and all 33 `LangEnum` languages are honored accurately
 - **InPrivate Cookie Capture**: Click **Sign In** to open `https://www.doubao.com` in an InPrivate WebView2 window (`IsInPrivateModeEnabled = true`), automatically capture `doubao.com` cookies, and clean up the temporary cache on close; manual `Cookie:` header pasting is always available as fallback
 - **Advanced Options**: Switch between blank-line paragraph splitting (default) and line-by-line splitting, plus same-language original preservation when source language is `Auto`
 - **Reliability & Privacy**: Automatic `/alice/user/launch` session bootstrap, re-launch recovery, transient retry, and automatic Cookie redaction in error messages and logs

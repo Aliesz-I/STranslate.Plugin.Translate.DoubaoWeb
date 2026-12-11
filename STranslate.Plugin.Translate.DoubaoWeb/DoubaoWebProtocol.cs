@@ -309,6 +309,21 @@ internal static partial class DoubaoWebProtocol
         return string.Join("&", parts);
     }
 
+    /// <summary>
+    /// 仅当源语言为自动且目标语言在流式接口支持范围内时走 SSE 流式接口；
+    /// 手动指定源语言时改走 /samantha/plugin/translate，确保 source_lang 参数真实生效。
+    /// </summary>
+    internal static bool ShouldUseStreamRoute(LangEnum sourceLang, LangEnum targetLang, out string streamTarget)
+    {
+        if (sourceLang != LangEnum.Auto)
+        {
+            streamTarget = string.Empty;
+            return false;
+        }
+
+        return TryGetStreamTargetLanguage(targetLang, out streamTarget);
+    }
+
     internal static bool TryGetStreamTargetLanguage(LangEnum langEnum, out string code)
     {
         code = langEnum switch

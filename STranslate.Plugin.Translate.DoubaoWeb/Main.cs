@@ -99,7 +99,7 @@ public class Main : TranslatePluginBase
         }
 
         var engine = DoubaoWebProtocol.NormalizeEngine(Settings.Engine);
-        var useStreamRoute = DoubaoWebProtocol.TryGetStreamTargetLanguage(request.TargetLang, out var streamTarget);
+        var useStreamRoute = DoubaoWebProtocol.ShouldUseStreamRoute(request.SourceLang, request.TargetLang, out var streamTarget);
         var keepOriginalOnSameLang = Settings.KeepOriginalOnSameLanguage && request.SourceLang == LangEnum.Auto;
         DoubaoWebProtocol.TryGetPluginLanguageId(request.SourceLang, out var sourceLangId);
         DoubaoWebProtocol.TryGetPluginLanguageId(request.TargetLang, out var targetLangId);
@@ -138,6 +138,7 @@ public class Main : TranslatePluginBase
                         sourceLangId,
                         targetLangId,
                         engine,
+                        onTextUpdated: text => result.Text = text,
                         cancellationToken);
 
                 result.Success(translated);
@@ -284,6 +285,7 @@ public class Main : TranslatePluginBase
         int sourceLangId,
         int targetLangId,
         string engine,
+        Action<string>? onTextUpdated,
         CancellationToken cancellationToken)
     {
         var session = _session ?? throw new InvalidOperationException("Doubao session is not initialized.");
@@ -308,6 +310,9 @@ public class Main : TranslatePluginBase
 
             for (var i = 0; i < batch.Count; i++)
                 results[batch[i]] = translatedItems[i];
+
+            if (batches.Count > 1)
+                onTextUpdated?.Invoke(segmentation.Reassemble(results));
         }
 
         return segmentation.Reassemble(results);
